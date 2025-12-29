@@ -1,4 +1,5 @@
-import { View, Text } from "react-native";
+import { StyleSheet, View } from "react-native";
+import { Text } from "react-native-paper";
 
 export default function TarckerScreen() {
   return (
@@ -7,3 +8,5 @@ export default function TarckerScreen() {
     </View>
   );
 }
+
+const styles = StyleSheet.create({});

@@ -1,4 +1,5 @@
-import { Text, View } from "react-native";
+import { StyleSheet, View } from "react-native";
+import { Text } from "react-native-paper";
 
 export default function Index() {
   return (
@@ -13,3 +14,5 @@ export default function Index() {
     </View>
   );
 }
+
+const styles = StyleSheet.create({});
