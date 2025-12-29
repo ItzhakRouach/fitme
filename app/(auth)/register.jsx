@@ -5,12 +5,41 @@ import {
   KeyboardAvoidingView,
   Platform,
 } from "react-native";
-import { Text, TextInput, Button } from "react-native-paper";
-import { useNavigation } from "@react-navigation/native";
+import { Text, TextInput, Button, useTheme } from "react-native-paper";
 import { Link } from "@react-navigation/native";
+import { useAuth } from "../../lib/auth-context";
+import { useState } from "react";
 
 export default function RegisterScreen() {
-  const navigate = useNavigation();
+  const [emailInput, setEmailInput] = useState("");
+  const [passwordInput, setPasswordInput] = useState("");
+  const [rePasswordInput, setRePasswordInput] = useState("");
+  const [error, setError] = useState(null);
+  const { signUp } = useAuth();
+  const theme = useTheme();
+
+  const handleSignUp = async () => {
+    if (!emailInput || !passwordInput || !rePasswordInput) {
+      setError("Must fill all the fields!");
+      return;
+    }
+    if (passwordInput !== rePasswordInput) {
+      setError("Passwords Must be the same");
+      return;
+    }
+    if (passwordInput.length < 6) {
+      setError("Password must be at least 6 character long.");
+      return;
+    }
+    setError(null);
+    try {
+      await signUp(emailInput, passwordInput);
+    } catch (err) {
+      setError(err);
+      console.log(err);
+    }
+  };
+
   return (
     <KeyboardAvoidingView
       behavior={Platform.OS === "ios" ? "padding" : "height"}
@@ -29,23 +58,8 @@ export default function RegisterScreen() {
             keyboardType="email-address"
             style={styles.fullWidthInput}
             activeOutlineColor="#213448"
+            onChangeText={setEmailInput}
           />
-
-          {/* Row for First and Last Name */}
-          <View style={styles.formRow}>
-            <TextInput
-              label="First Name"
-              mode="outlined"
-              style={styles.rowInput}
-              activeOutlineColor="#213448"
-            />
-            <TextInput
-              label="Last Name"
-              mode="outlined"
-              style={styles.rowInput}
-              activeOutlineColor="#213448"
-            />
-          </View>
 
           <TextInput
             label="Password"
@@ -53,6 +67,7 @@ export default function RegisterScreen() {
             secureTextEntry
             style={styles.fullWidthInput}
             activeOutlineColor="#213448"
+            onChangeText={setPasswordInput}
           />
 
           <TextInput
@@ -61,25 +76,20 @@ export default function RegisterScreen() {
             secureTextEntry
             style={styles.fullWidthInput}
             activeOutlineColor="#213448"
+            onChangeText={setRePasswordInput}
           />
 
-          {/* Row for Weight tracking - Perfect for FitMe! */}
-          <View style={styles.formRow}>
-            <TextInput
-              label="Weight (kg)"
-              mode="outlined"
-              keyboardType="numeric"
-              style={styles.rowInput}
-              activeOutlineColor="#213448"
-            />
-            <TextInput
-              label="Target (kg)"
-              mode="outlined"
-              keyboardType="numeric"
-              style={styles.rowInput}
-              activeOutlineColor="#213448"
-            />
-          </View>
+          {error && (
+            <Text
+              style={{
+                color: theme.colors.error,
+                textAlign: "center",
+                fontSize: 18,
+              }}
+            >
+              {error}
+            </Text>
+          )}
 
           <Link style={styles.signIn} screen="signIn">
             Allredy have Account? Sign In
@@ -88,7 +98,7 @@ export default function RegisterScreen() {
           <Button
             mode="contained"
             style={styles.button}
-            onPress={() => console.log("Register Pressed")}
+            onPress={() => handleSignUp()}
           >
             Create Account
           </Button>
@@ -113,22 +123,13 @@ const styles = StyleSheet.create({
   form: {
     padding: 20,
   },
-  formRow: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    marginBottom: 10,
-    gap: 10, // Modern way to add space between row items
-  },
+
   fullWidthInput: {
     marginBottom: 10,
     height: 60,
     fontSize: 16,
   },
-  rowInput: {
-    flex: 1, // Both take equal width in the row
-    height: 60,
-    fontSize: 16,
-  },
+
   button: {
     marginTop: 20,
     paddingVertical: 5,

@@ -5,10 +5,37 @@ import {
   KeyboardAvoidingView,
   Platform,
 } from "react-native";
-import { Text, TextInput, Button } from "react-native-paper";
+import { Text, TextInput, Button, useTheme } from "react-native-paper";
 import { Link } from "@react-navigation/native";
+import { useState } from "react";
+import { useAuth } from "../../lib/auth-context";
 
 export default function SignInScreen() {
+  const [emailInput, setEmailInput] = useState("");
+  const [passwordInput, setPasswordInput] = useState("");
+  const [error, setError] = useState(null);
+  const { signIn } = useAuth();
+  const theme = useTheme();
+
+  const handleSignIn = async () => {
+    if (!emailInput || !passwordInput) {
+      setError("Please fill in both fields!");
+      return;
+    }
+    if (passwordInput.length < 6) {
+      setError("Password must be at least 6 character long");
+      return;
+    }
+    setError(null);
+
+    try {
+      await signIn(emailInput, passwordInput);
+    } catch (err) {
+      setError("Error occurae can not sign in");
+      console.log(err);
+    }
+  };
+
   return (
     <KeyboardAvoidingView
       behavior={Platform.OS === "ios" ? "padding" : "height"}
@@ -27,6 +54,7 @@ export default function SignInScreen() {
             keyboardType="email-address"
             style={styles.fullWidthInput}
             activeOutlineColor="#213448"
+            onChangeText={setEmailInput}
           />
 
           <TextInput
@@ -35,7 +63,19 @@ export default function SignInScreen() {
             secureTextEntry
             style={styles.fullWidthInput}
             activeOutlineColor="#213448"
+            onChangeText={setPasswordInput}
           />
+          {error && (
+            <Text
+              style={{
+                color: theme.colors.error,
+                textAlign: "center",
+                fontSize: 16,
+              }}
+            >
+              {error}
+            </Text>
+          )}
 
           <Link style={styles.signUp} screen="register">
             Dosent have one? Sign Up
@@ -44,7 +84,7 @@ export default function SignInScreen() {
           <Button
             mode="contained"
             style={styles.button}
-            onPress={() => console.log("Register Pressed")}
+            onPress={() => handleSignIn()}
           >
             Sign In
           </Button>
