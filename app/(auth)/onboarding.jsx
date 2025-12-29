@@ -1,4 +1,4 @@
-import { View, StyleSheet } from "react-native";
+import { StyleSheet, View } from "react-native";
 import { Button, Text } from "react-native-paper";
 
 import { useNavigation } from "@react-navigation/native";
@@ -24,7 +24,7 @@ export default function WellcomeScreen() {
           style={styles.btn}
           buttonColor="#f4f4f4"
           textColor="#213448"
-          onPress={() => navigate.navigate("signIn")}
+          onPress={() => navigate.navigate("login")}
         >
           Sign In
         </Button>
