@@ -65,6 +65,7 @@ export default function Profile() {
 
           <ScrollView showsVerticalScrollIndicator={false}>
             <View style={styles.infoSection}>
+              <ProfileRow label="Email" value={user?.email} />
               <ProfileRow label="Age" value={profile?.age} />
               <ProfileRow
                 label="Birthdate"
