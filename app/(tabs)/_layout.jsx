@@ -27,6 +27,7 @@ export default function TabsLayout() {
         name="index"
         options={{
           title: "Profile",
+          headerShown: false,
           tabBarIcon: ({ color, size }) => (
             <AntDesign name="user" size={size} color={color} />
           ),
