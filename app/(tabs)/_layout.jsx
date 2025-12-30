@@ -36,9 +36,10 @@ export default function TabsLayout() {
       <Tabs.Screen
         name="tracker"
         options={{
-          title: "Tracker",
+          title: "Add Track",
+          headerShown: false,
           tabBarIcon: ({ color, size }) => (
-            <Feather name="list" size={size} color={color} />
+            <Feather name="plus" size={size} color={color} />
           ),
         }}
       />
